@@ -1,0 +1,93 @@
+/* 个人博客外观定制：柔和山水背景 + 卡片质感 + 阅读排版 */
+
+:root {
+  --blog-accent: #4f8aa3;
+  --blog-accent-soft: rgba(79, 138, 163, 0.12);
+}
+
+[data-theme="dark"] {
+  --blog-accent: #8ec5d6;
+  --blog-accent-soft: rgba(142, 197, 214, 0.14);
+}
+
+/* 页面背景：固定的淡山水底图，保证正文可读 */
+#web_bg {
+  background-attachment: fixed !important;
+  background-position: center !important;
+  background-size: cover !important;
+  opacity: 0.11;
+  filter: saturate(0.72) blur(1px);
+}
+
+[data-theme="dark"] #web_bg {
+  opacity: 0.14;
+  filter: brightness(0.6) saturate(0.7) blur(1px);
+}
+
+/* 首页横幅：让标题在风景上更清晰 */
+#page-header.full_page {
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+#page-header.full_page::before {
+  background: linear-gradient(180deg, rgba(28, 48, 62, 0.24) 0%, rgba(28, 48, 62, 0.42) 100%);
+}
+
+#site-title {
+  letter-spacing: 0.1em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* 滚动后的导航栏更通透 */
+.nav-fixed #nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.78) !important;
+}
+
+[data-theme="dark"] .nav-fixed #nav {
+  background: rgba(28, 32, 38, 0.78) !important;
+}
+
+/* 卡片与文章列表：柔和阴影与圆角 */
+.card-widget,
+.recent-post-item {
+  box-shadow: 0 6px 22px rgba(47, 79, 95, 0.06);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-widget:hover,
+.recent-post-item:hover {
+  box-shadow: 0 10px 28px rgba(47, 79, 95, 0.11);
+}
+
+[data-theme="dark"] .card-widget,
+[data-theme="dark"] .recent-post-item {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+}
+
+/* 正文细节：标题、引用与表格的轻量点缀 */
+.post-body h2 {
+  padding-left: 12px;
+  border-left: 3px solid var(--blog-accent);
+}
+
+.post-body blockquote {
+  border-left: 3px solid var(--blog-accent);
+}
+
+.post-body table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.post-body thead th {
+  background: var(--blog-accent-soft);
+}
+
+/* 页脚留白 */
+#footer {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
